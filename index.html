@@ -87,7 +87,61 @@ button{transition:background-color .18s,color .18s,box-shadow .18s}button:not(:d
 #p7 .platform-card strong{font-size:1.2rem}
 #p7 .platform-card small{color:var(--muted);font-size:.9rem}
 #p7 .platform-card .watch-pill{background:var(--green);color:white;padding:10px 18px;border-radius:6px;font-weight:600}
-</style></head><body><main class="shell"><header><span>Field notes / Geometry</span><span>Similar triangles · Chapter 01</span></header>
+
+/* Animated hardcover entrance */
+body.intro-active{overflow:hidden}
+body.intro-active>.shell{visibility:hidden;pointer-events:none}
+.book-intro[hidden]{display:none!important}
+.book-intro{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;overflow:auto;padding:24px 20px;background:radial-gradient(ellipse at 50% 32%,#e9eadd 0%,#dce2d8 52%,#b9c9bf 100%);color:#22382f;text-align:center}
+.intro-inner{width:min(100%,520px);margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+.intro-kicker{font-size:11px;font-weight:750;letter-spacing:.23em;text-transform:uppercase;color:#426253}
+.intro-stage{perspective:1300px;width:min(68vw,300px,38vh);aspect-ratio:3/4;margin:15px auto 16px;position:relative}
+.intro-stage::after{content:"";position:absolute;z-index:-1;left:-12%;right:-19%;height:22px;bottom:-24px;background:#203b3350;filter:blur(13px);border-radius:50%}
+.intro-book{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(5deg) rotateY(-18deg);animation:cover-sway 4s ease-in-out 3;cursor:pointer;outline-offset:8px;border-radius:4px 10px 10px 4px}
+.intro-paper{position:absolute;inset:3px 0 3px 8px;border:1px solid #c8c1ad;border-radius:3px 7px 7px 3px;background:repeating-linear-gradient(to bottom,#fffdf4 0px,#fffdf4 4px,#dfd9c8 5px,#fffdf4 6px);box-shadow:8px 5px 0 #c2bb9f,12px 8px 0 #28513f,0 25px 34px #17352940;transform:translateZ(0)}
+.intro-front{position:absolute;inset:0;transform-origin:left center;transform:translateZ(13px);transform-style:preserve-3d;transition:transform .85s cubic-bezier(.25,.7,.2,1);background:linear-gradient(105deg,#173b2d,#245746 16%,#214b3c 75%,#16392d);border:1px solid #1b4635;border-radius:4px 8px 8px 4px;color:#fff4d6;box-shadow:inset 6px 0 9px #0c2c2260,inset -2px 0 1px #7d9a7750,0 9px 16px #193e3130;display:flex;align-items:center;justify-content:center;padding:10%;backface-visibility:visible}
+.intro-front::before{content:"";position:absolute;inset:5%;border:1px solid #c6a56b;border-radius:2px;pointer-events:none}
+.intro-front::after{content:"";position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;background:#ded9c7;border-radius:4px 8px 8px 4px}
+.intro-cover-copy{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
+.intro-cover-copy small{font-size:clamp(7px,1.5vw,10px);letter-spacing:.2em;text-transform:uppercase;color:#e5c48a}
+.intro-cover-title{font:normal clamp(17px,4vw,30px)/1.05 Georgia,serif;letter-spacing:.01em}
+.intro-cover-sub{font:normal clamp(9px,2vw,13px)/1.35 Georgia,serif;color:#eddec0}
+.intro-cover-figure{width:78%;max-height:90px;display:block;margin:1px auto}
+.intro-open{border:1px solid #345c45;background:#245746;color:#fffdf6;padding:12px 30px;border-radius:6px;font-size:15px;font-weight:650;cursor:pointer;box-shadow:0 5px 13px #224a3330}
+.intro-open:hover{background:#163c2d}
+.intro-hint{color:#52685b;font-size:13px;margin:0}
+.book-intro.opening .intro-book{animation:none;transform:rotateX(0deg) rotateY(0deg);transition:transform .4s}
+.book-intro.opening .intro-front{transform:translateZ(13px) rotateY(-155deg)}
+.book-intro.opening{animation:intro-fade .9s .48s both;pointer-events:none}
+.intro-return{background:transparent;color:#245746;border:1px solid #819785;border-radius:5px;padding:5px 10px;font:inherit;cursor:pointer;letter-spacing:0;text-transform:none}
+@keyframes cover-sway{0%,100%{transform:rotateX(5deg) rotateY(-18deg) translateY(0)}50%{transform:rotateX(2deg) rotateY(18deg) translateY(-8px)}}
+@keyframes intro-fade{0%,45%{opacity:1}100%{opacity:0}}
+@media(max-height:520px){.book-intro{padding:16px}.intro-inner{gap:7px}.intro-stage{width:min(42vw,29vh);margin:6px auto 9px}.intro-cover-copy{gap:3px}.intro-cover-figure{max-height:45px}.intro-kicker,.intro-hint{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.intro-book,.book-intro.opening{animation:none!important;transition:none!important}.intro-front{transition:none!important}}
+
+</style></head><body class="intro-active">
+<section id="bookIntro" class="book-intro" aria-label="Book cover">
+ <div class="intro-inner">
+  <div class="intro-kicker">Interactive mathematics e-book · Geometry</div>
+  <div class="intro-stage">
+   <div class="intro-book" id="introBook" role="button" tabindex="0" aria-label="Open Similar Triangles">
+    <div class="intro-paper"></div>
+    <div class="intro-front">
+     <div class="intro-cover-copy">
+      <small>Chapter 01 · Geometry</small>
+      <div class="intro-cover-title">Similar<br/>Triangles</div>
+      <svg class="intro-cover-figure" viewBox="0 0 180 95" aria-hidden="true"><g fill="none" stroke="#e6c384" stroke-width="1.8" stroke-linejoin="round"><path d="M9 84 L38 39 L68 84 Z"/><path d="M79 84 L124 14 L169 84 Z"/><path d="M32 48 Q38 54 44 48 M118 24 Q124 30 130 24"/></g><g fill="#e6c384" font-family="Georgia,serif" font-size="10"><text x="35" y="33">A</text><text x="120" y="10">D</text></g><path d="M74 57H94" stroke="#e6c384" stroke-width="1.4" stroke-dasharray="3 4"/></svg>
+      <div class="intro-cover-sub">and Their Application to<br/>Indirect Measurement</div>
+      <small>Explore · Learn · Apply</small>
+     </div>
+    </div>
+   </div>
+  </div>
+  <button type="button" id="introOpen" class="intro-open">Open the book &rarr;</button>
+  <p class="intro-hint">7 interactive pages · Theory, practice &amp; video lessons</p>
+ </div>
+</section>
+<main class="shell" inert><header><button type="button" id="introReturn" class="intro-return">↶ Cover</button><span>Field notes / Geometry</span><span>Similar triangles · Chapter 01</span></header>
 <article class="page" id="p1"><div class="eyebrow">01 / Introduction &amp; theory</div><h1>Measuring the unreachable</h1><p class="lead">Similar Triangles and Their Application to Indirect Measurement</p><div class="two intro-layout"><div><p>About 2,600 years ago, the Greek thinker Thales visited Egypt. The story goes that he found the height of the Great Pyramid without climbing it. He pushed a stick into the sand, waited, and compared the stick's shadow with the pyramid's shadow. His only tool was one geometric idea: similar triangles.</p><p>Today surveyors, architects, foresters and engineers use the same idea to measure trees, buildings, cliffs and rivers that are too tall, too far or too dangerous to measure directly. This is called <strong>indirect measurement</strong>. In this e-book you will learn the theory behind it and then use it yourself.</p></div><div class="panel"><svg aria-label="Large pyramid and reference stick with parallel sunlight and similar right triangles" class="fig pyramid-figure" role="img" viewbox="0 0 420 282">
 <rect fill="#f5ebd2" height="282" rx="8" width="420"></rect>
 <circle cx="38" cy="35" fill="#e1ab55" r="19"></circle>
@@ -150,4 +204,26 @@ $('k').addEventListener('input',()=>{stopScaleAnimation();$('ratio').classList.r
 $('rayReplay').onclick=()=>{const f=document.querySelector('.pyramid-figure');f.classList.remove('rays-playing');void f.getBoundingClientRect();f.classList.add('rays-playing');};
 $('proofReplay').onclick=()=>swapPanel($('proof'));
 $('methodReplay').onclick=()=>swapPanel($('method'));
-</script></body></html>
+</script>
+<script>
+(function(){
+ const overlay=document.getElementById('bookIntro'), shell=document.querySelector('main.shell'), cover=document.getElementById('introBook'), open=document.getElementById('introOpen'), back=document.getElementById('introReturn');
+ let busy=false;
+ function finish(){
+   overlay.hidden=true; overlay.classList.remove('opening');document.body.classList.remove('intro-active');shell.inert=false;busy=false;window.scrollTo(0,0);back.focus({preventScroll:true});
+ }
+ function enter(){
+   if(busy||overlay.hidden)return;busy=true;overlay.classList.add('opening');open.disabled=true;
+   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+   window.setTimeout(finish,1390);
+ }
+ function show(){
+   if(busy)return;window.scrollTo(0,0);overlay.hidden=false;overlay.classList.remove('opening');document.body.classList.add('intro-active');shell.inert=true;open.disabled=false;open.focus({preventScroll:true});
+ }
+ open.addEventListener('click',enter);cover.addEventListener('click',enter);cover.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter();}});
+ back.addEventListener('click',show);
+ shell.inert=true;
+ open.focus({preventScroll:true});
+})();
+</script>
+</body></html>
